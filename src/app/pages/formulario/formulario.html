@@ -1,0 +1,48 @@
+<h2>{{ editando ? 'Editar Criatura' : 'Crear Criatura' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="guardar()">
+  <div>
+    <label for="nombre">Nombre:</label>
+    <input id="nombre" formControlName="nombre" type="text" />
+    <div *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched">
+      <small>El nombre es obligatorio.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="imagen">URL de Imagen:</label>
+    <input id="imagen" formControlName="imagen" type="text" />
+    <div *ngIf="form.get('imagen')?.invalid && form.get('imagen')?.touched">
+      <small>La imagen es obligatoria.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="tipo">Tipo:</label>
+    <input id="tipo" formControlName="tipo" type="text" />
+    <div *ngIf="form.get('tipo')?.invalid && form.get('tipo')?.touched">
+      <small>El tipo es obligatorio.</small>
+    </div>
+  </div>
+
+  <div>
+    <label for="rareza">Rareza:</label>
+    <select id="rareza" formControlName="rareza">
+      <option value="común">Común</option>
+      <option value="rara">Rara</option>
+      <option value="legendaria">Legendaria</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="nivelMagia">Nivel de Magia:</label>
+    <input id="nivelMagia" formControlName="nivelMagia" type="number" min="0" />
+    <div *ngIf="form.get('nivelMagia')?.invalid && form.get('nivelMagia')?.touched">
+      <small>Debe ser un número válido mayor o igual a 0.</small>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="form.invalid">
+    {{ editando ? 'Guardar Cambios' : 'Agregar Criatura' }}
+  </button>
+</form>
